@@ -95,7 +95,7 @@ static uint8_t __no_inline_not_in_flash_func(flash_capacity)(void) {
     uint8_t rxbuf[4] = {};
 
     uint32_t save = save_and_disable_interrupts();
-    flash_do_cmd(txbuf, rxbuf, sizeof(txbuf)); 
+    flash_do_cmd(txbuf, rxbuf, sizeof(txbuf));
     restore_interrupts(save);
 
     return rxbuf[3];
@@ -117,7 +117,7 @@ void a2pico_init(void (*core1handler)(void)) {
             gpio_set_input_enabled(29, false);
 
             adc_select_input(3);
-            a2_radio = adc_read() < 500;
+            a2_radio = false; // @@ adc_read() < 500;
         } else {
             a2_radio = false;
         }
@@ -134,7 +134,7 @@ void a2pico_init(void (*core1handler)(void)) {
         gpio_set_input_hysteresis_enabled(gpio, false);
         gpio_set_drive_strength(gpio, GPIO_DRIVE_STRENGTH_12MA);
     }
-    
+
     pio_gpio_init(pio0, GPIO_PHI0);
     gpio_disable_pulls(GPIO_PHI0);
 
